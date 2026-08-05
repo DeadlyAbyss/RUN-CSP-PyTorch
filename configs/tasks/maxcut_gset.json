@@ -1,0 +1,31 @@
+{
+  "task": "maxcut",
+  "description": "Baseline RUN-CSP Max-Cut evaluation on GSET.",
+  "model": {
+    "type": "run_csp",
+    "architecture": "baseline",
+    "model_name": "Max_Cut",
+    "state_size": 128,
+    "language": {"type": "coloring", "n_colors": 2},
+    "relation": "NEQ"
+  },
+  "train": {
+    "dataset": "Max_Cut_Train",
+    "format": "graph",
+    "epochs": 25,
+    "t_max": 30,
+    "batch_size": 10,
+    "shuffle": true,
+    "selection_metric": "conflict_ratio",
+    "selection_mode": "min"
+  },
+  "infer": {
+    "t_max": 500,
+    "attempts": 64,
+    "attempt_chunk_size": 8,
+    "max_instances": null,
+    "datasets": [
+      {"name": "GSET", "path": "GSET", "format": "graph"}
+    ]
+  }
+}

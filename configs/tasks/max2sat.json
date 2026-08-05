@@ -1,0 +1,31 @@
+{
+  "task": "max2sat",
+  "description": "Baseline RUN-CSP for Max-2SAT.",
+  "model": {
+    "type": "max_2sat",
+    "architecture": "baseline",
+    "model_name": "2SAT",
+    "state_size": 128,
+    "language": {"type": "max_2sat"}
+  },
+  "train": {
+    "dataset": "2SAT_100_Train",
+    "format": "cnf",
+    "epochs": 25,
+    "t_max": 30,
+    "batch_size": 64,
+    "shuffle": true,
+    "selection_metric": "conflict_ratio",
+    "selection_mode": "min"
+  },
+  "infer": {
+    "t_max": 100,
+    "attempts": 64,
+    "attempt_chunk_size": 16,
+    "max_instances": null,
+    "datasets": [
+      {"name": "Spinglass_2SAT", "path": "Spinglass_2SAT", "format": "cnf"},
+      {"name": "2SAT_800_Eval", "path": "2SAT_800_Eval", "format": "cnf"}
+    ]
+  }
+}

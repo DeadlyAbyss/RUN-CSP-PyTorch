@@ -1,0 +1,11 @@
+RUN-CSP-PyTorch is an independent PyTorch refactor and framework port of RUN-CSP.
+
+The original RUN-CSP algorithm, TensorFlow implementation, datasets, and pretrained models are provided by Jan Tönshoff, Martin Ritzert, Hinrikus Wolf, and Martin Grohe:
+
+https://github.com/RUNCSP/RUN-CSP
+
+The associated paper is:
+
+Jan Tönshoff, Martin Ritzert, Hinrikus Wolf, and Martin Grohe. Graph Neural Networks for Maximum Constraint Satisfaction. Frontiers in Artificial Intelligence 3:580607, 2021. https://doi.org/10.3389/frai.2020.580607
+
+This repository is not an official release of the original authors. The implementation has been translated to PyTorch and reorganized around shared training, inference, and configuration interfaces. This packaged revision was prepared in 2026.

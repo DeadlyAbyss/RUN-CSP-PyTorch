@@ -1,0 +1,5 @@
+{
+  "data_root": "data",
+  "models_root": "models",
+  "inference_root": "outputs/inference"
+}

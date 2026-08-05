@@ -1,0 +1,37 @@
+{
+  "task": "3col",
+  "description": "Baseline RUN-CSP for 3-coloring.",
+  "model": {
+    "type": "run_csp",
+    "architecture": "baseline",
+    "model_name_template": "3COL_Pos_{replica}",
+    "replicas": [1, 2, 3, 4, 5],
+    "state_size": 128,
+    "language": {"type": "coloring", "n_colors": 3},
+    "relation": "NEQ"
+  },
+  "train": {
+    "dataset": "3COL_100_Train/positive",
+    "format": "graph",
+    "epochs": 20,
+    "t_max": 25,
+    "batch_size": 64,
+    "shuffle": true,
+    "selection_metric": "conflict_ratio",
+    "selection_mode": "min"
+  },
+  "infer": {
+    "t_max": 100,
+    "attempts": 64,
+    "attempt_chunk_size": 64,
+    "max_instances": null,
+    "datasets": [
+      {"name": "3COL_50_Eval_positive", "path": "3COL_50_Eval/positive", "format": "graph", "group": "50"},
+      {"name": "3COL_100_Eval_positive", "path": "3COL_100_Eval/positive", "format": "graph", "group": "100"},
+      {"name": "3COL_150_Eval_positive", "path": "3COL_150_Eval/positive", "format": "graph", "group": "150"},
+      {"name": "3COL_200_Eval_positive", "path": "3COL_200_Eval/positive", "format": "graph", "group": "200"},
+      {"name": "3COL_300_Eval_positive", "path": "3COL_300_Eval/positive", "format": "graph", "group": "300"},
+      {"name": "3COL_400_Eval_positive", "path": "3COL_400_Eval/positive", "format": "graph", "group": "400"}
+    ]
+  }
+}

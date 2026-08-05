@@ -1,0 +1,35 @@
+{
+  "task": "maxcut",
+  "description": "Baseline RUN-CSP Max-Cut evaluation on 500-node regular graphs.",
+  "model": {
+    "type": "run_csp",
+    "architecture": "baseline",
+    "model_name": "Max_Cut",
+    "state_size": 128,
+    "language": {"type": "coloring", "n_colors": 2},
+    "relation": "NEQ"
+  },
+  "train": {
+    "dataset": "Max_Cut_Train",
+    "format": "graph",
+    "epochs": 25,
+    "t_max": 30,
+    "batch_size": 10,
+    "shuffle": true,
+    "selection_metric": "conflict_ratio",
+    "selection_mode": "min"
+  },
+  "infer": {
+    "t_max": 100,
+    "attempts": 64,
+    "attempt_chunk_size": 8,
+    "max_instances": null,
+    "datasets": [
+      {"name": "Reg_3_500", "path": "Reg_3_500", "format": "graph", "group": "3"},
+      {"name": "Reg_5_500", "path": "Reg_5_500", "format": "graph", "group": "5"},
+      {"name": "Reg_10_500", "path": "Reg_10_500", "format": "graph", "group": "10"},
+      {"name": "Reg_15_500", "path": "Reg_15_500", "format": "graph", "group": "15"},
+      {"name": "Reg_20_500", "path": "Reg_20_500", "format": "graph", "group": "20"}
+    ]
+  }
+}

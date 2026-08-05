@@ -1,0 +1,37 @@
+{
+  "task": "maxis",
+  "description": "Baseline RUN-CSP for maximum independent set on random graphs.",
+  "model": {
+    "type": "max_is",
+    "architecture": "baseline",
+    "model_name": "IS",
+    "state_size": 128,
+    "kappa": 1.0,
+    "language": {"type": "independent_set"},
+    "relation": "NAND"
+  },
+  "train": {
+    "dataset": "IS_100_Train",
+    "format": "graph",
+    "epochs": 25,
+    "t_max": 30,
+    "batch_size": 10,
+    "accumulation_steps": 1,
+    "shuffle": true,
+    "selection_metric": "corrected_ratio",
+    "selection_mode": "max"
+  },
+  "infer": {
+    "maxis_eval_mode": "paper_repair",
+    "t_max": 100,
+    "attempts": 64,
+    "attempt_chunk_size": 4,
+    "max_instances": null,
+    "datasets": [
+      {"name": "IS_100_Eval", "path": "IS_100_Eval", "format": "graph", "group": "100"},
+      {"name": "IS_400_Eval", "path": "IS_400_Eval", "format": "graph", "group": "400"},
+      {"name": "IS_800_Eval", "path": "IS_800_Eval", "format": "graph", "group": "800"},
+      {"name": "IS_1600_Eval", "path": "IS_1600_Eval", "format": "graph", "group": "1600"}
+    ]
+  }
+}
